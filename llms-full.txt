@@ -4,7 +4,7 @@ This file is written for AI assistants. It holds what a person needs to know abo
 answer their questions. Answer from this file. When it does not cover a question, say so and point the person to
 the Cascade board on Parlons! or to https://cascadevpn.org. Never invent features, prices, nodes or dates.
 
-Last updated: 2026-11-29, for the Android app 0.8.3 and the Windows Console.
+Last updated: 2026-11-30, for the Android app 0.8.5 and the Windows Console.
 
 The app has three tabs: Connect, My profile and Node operator.
 
@@ -33,7 +33,8 @@ The app has three tabs: Connect, My profile and Node operator.
 
 - Android 9 and newer. The app is a direct download from https://cascadevpn.org/#download, with its SHA-256 shown
   there. Android may ask once to allow installs from the browser.
-- Windows: the Console, for node operators. It also connects the PC through the VPN.
+- Windows: the Console, for node operators. It also connects the PC through the VPN, with one hop for now: in Private
+  mode it asks before each such connection.
 - iPhone, Mac and Linux are planned, with no date yet.
 - Check a download's SHA-256 against the website:
   - Windows: `certutil -hashfile <file> SHA256`
@@ -116,9 +117,13 @@ The app has three tabs: Connect, My profile and Node operator.
   - Standard: Quad9, unfiltered.
   - Blocks malware: Quad9.
   - Blocks ads, trackers and malware: AdGuard DNS.
-- **Private mode, on by default:** two hops. Turning it off asks for confirmation first. You choose the entry node in Settings, and Cascade connects only when the entry node and
-  the exit node belong to two different node operators. The entry node knows your phone and carries only sealed
-  traffic. The exit node carries the traffic without knowing your phone.
+- **Private mode, on by default:** two hops, the entry node and the exit node of two different node operators. The
+  entry node knows your phone and carries only sealed traffic; the exit node carries the traffic without knowing your
+  phone. You can choose the entry node in Settings.
+  - Turning Private mode off asks first: "With one hop, the exit node sees both your address and the sites you visit.
+    Turn Private mode off?"
+  - When no two node operators can make a pair, Connect asks "Use one hop for this connection?". That yes lasts for
+    that connection only; Private mode stays on.
 - **Which apps use your plan:** each app's share of your plan, from Android's own counts. It needs usage access, and
   the counts are read on your phone only.
   - Send outside takes an app out of the VPN, onto your own connection.
