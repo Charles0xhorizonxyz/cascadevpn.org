@@ -382,19 +382,19 @@
             <input id="gbu" type="range" min="5" max="100" step="5" value="25">
             <span class="hint">A typical phone user moves 10 to 40 GB a month.</span>
           </label>
-          <label for="rate">Earned per GB <span class="v" id="rateV">$0.09</span>
-            <input id="rate" type="range" min="0.02" max="0.20" step="0.01" value="0.09">
-            <span class="hint">90% of plan payments divided by the GB they carry. With the plans above and typical use, about $0.09.</span>
+          <label for="rate">Earned per GB <span class="v" id="rateV">$0.045</span>
+            <input id="rate" type="range" min="0.01" max="0.20" step="0.005" value="0.045">
+            <span class="hint">90% of plan payments divided by the GB they carry. In Private mode, on by default, each GB crosses an entry node and an exit node, which share what it earns: about $0.045 per GB carried with the plans above and typical use.</span>
           </label>
         </div>
         <div class="card ledger" aria-live="polite">
           <table>
             <thead><tr><th>Your month</th><th>USD</th></tr></thead>
             <tbody>
-              <tr><td>Traffic carried, <span id="tb">1.00 TB</span></td><td id="inc">90.00</td></tr>
+              <tr><td>Traffic carried, <span id="tb">1.00 TB</span></td><td id="inc">45.00</td></tr>
               <tr><td>Node rent</td><td id="cost">−5.00</td></tr>
               <tr><td>Traffic above what the VPS includes</td><td id="over">0.00</td></tr>
-              <tr class="total"><td>Estimated profit</td><td id="profit">85.00</td></tr>
+              <tr class="total"><td>Estimated profit</td><td id="profit">40.00</td></tr>
             </tbody>
           </table>
           <p class="flag" id="flag" hidden></p>
@@ -628,7 +628,7 @@
       const gb = users * gbu, tb = gb / 1000;
       const overGB = Math.max(0, gb - h.incTB * 1000), overCost = overGB * h.over;
       const income = gb * rate;
-      $('usersV').textContent = users; $('gbuV').textContent = gbu; $('rateV').textContent = '$' + rate.toFixed(2);
+      $('usersV').textContent = users; $('gbuV').textContent = gbu; $('rateV').textContent = '$' + (Math.round(rate * 1000) % 10 ? rate.toFixed(3) : rate.toFixed(2));
       $('tb').textContent = tb.toFixed(2) + ' TB';
       $('inc').textContent = money(income);
       $('cost').textContent = money(-h.cost);
