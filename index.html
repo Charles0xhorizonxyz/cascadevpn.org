@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cascade, the decentralised VPN on Minima</title>
+<meta name="description" content="Cascade is a VPN carried by people like you, who run its nodes and earn from the traffic they carry. One tap connects your phone through the fastest node, in any country.">
+<meta name="theme-color" content="#007F86">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://cascadevpn.org/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Cascade for AI assistants">
+<!-- Link previews (WhatsApp, Signal, Telegram, X): name, what it is, and the card made by tools/website/og-card.mjs. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cascade">
+<meta property="og:title" content="Cascade, the decentralised VPN on Minima">
+<meta property="og:description" content="A VPN carried by people like you, who run its nodes and earn from the traffic they carry. One tap connects your phone through the fastest node, in any country.">
+<meta property="og:url" content="https://cascadevpn.org/">
+<meta property="og:image" content="https://cascadevpn.org/assets/og-card.png">
+<meta property="og:image:secure_url" content="https://cascadevpn.org/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cascade. The decentralised VPN on Minima. A VPN carried by people like you, who run its nodes and earn from the traffic they carry.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cascade, the decentralised VPN on Minima">
+<meta name="twitter:description" content="A VPN carried by people like you, who run its nodes and earn from the traffic they carry. One tap connects your phone through the fastest node, in any country.">
+<meta name="twitter:image" content="https://cascadevpn.org/assets/og-card.png">
+<style>
+  /* Nunito, served from this site (SIL OFL, assets/OFL-Nunito.txt). */
+  @font-face { font-family: "Nunito"; src: url(assets/nunito.ttf) format("truetype"); font-weight: 200 1000; font-display: swap; }
+  /* Lagoon (decision 035): one light look, as the apps. */
+  :root {
+    --bg: #F2FBFB; --card: #FFFFFF; --ink: #0F2A33; --muted: #557380; --line: #CDEDEC;
+    --sea: #DDF3F3; --land: #9FD8D4; --accent: #007F86; --on-accent: #FFFFFF; --coral: #FF7A59; --coral-soft: #FFE3DA;
+    --band: #E6F6F6; --shadow: 0 10px 30px rgba(0, 95, 100, .10);
+    --display: "Nunito", ui-rounded, system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); overflow-wrap: break-word; }
+  [id] { scroll-margin-top: 12px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 8px; }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -.02em; }
+  h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 900; line-height: 1.05; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 900; line-height: 1.15; }
+  h3 { font-size: 20px; font-weight: 800; }
+  p { margin: 0; max-width: 64ch; }
+  .muted { color: var(--muted); }
+  .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .soon { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--coral-soft); color: var(--ink); vertical-align: 2px; margin-left: 6px; }
+
+  header.top { padding-block: 18px; }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 900 22px var(--display); color: var(--ink); text-decoration: none; margin-right: auto; }
+  nav.links { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); text-decoration: none; font-weight: 700; padding: 6px 12px; border-radius: 99px; }
+  nav.links a:hover { background: var(--sea); color: var(--ink); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 26px; border-radius: 18px;
+    font: 800 18px var(--display); text-decoration: none; border: 2px solid transparent; cursor: pointer; text-align: center; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 22px rgba(0, 127, 134, .28); }
+  .btn.ghost { border-color: var(--line); color: var(--ink); background: var(--card); }
+  .btn { white-space: nowrap; }
+  .btn.small { min-height: 44px; font-size: 16px; padding: 0 18px; }
+  .btn:hover { filter: brightness(1.06); }
+
+  .hero { padding-block: 28px 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero-text { display: grid; gap: 22px; min-width: 0; }
+  .hero-text .lede { font-size: 20px; color: var(--muted); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .facts { display: flex; gap: 10px 22px; flex-wrap: wrap; font-weight: 700; font-size: 15px; color: var(--muted); }
+  .facts span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); margin-right: 8px; vertical-align: 2px; }
+
+  /* The hero's phone: a tour of the app's real screens (tools/website/tour.mjs). */
+  .phone { justify-self: center; width: min(300px, 100%); aspect-ratio: 540 / 1170; border-radius: 42px; background: #F2FBFB;
+    border: 10px solid var(--ink); box-shadow: var(--shadow); overflow: hidden; }
+  .phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pill { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: var(--accent); color: var(--on-accent); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--band); }
+  .head { display: grid; gap: 12px; margin-bottom: 36px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .grid2 > div, .grid3 > div { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 22px 24px; }
+  .card p + p { margin-top: 4px; }
+
+  .steps { counter-reset: step; }
+  .steps > div::before { counter-increment: step; content: counter(step); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--on-accent); font: 900 18px var(--display); }
+
+  /* The network: who talks to whom */
+  .net { overflow-x: auto; margin-bottom: 32px; }
+  .net svg { min-width: 760px; width: 100%; height: auto; display: block; }
+  .net .box { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+  .net .box.key { stroke: var(--accent); }
+  .net text { fill: var(--ink); font: 800 15px var(--display); }
+  .net text.sub { fill: var(--muted); font: 600 12px var(--body); }
+  .net .tun { stroke: var(--accent); stroke-width: 4; fill: none; }
+  .net .msg { stroke: var(--coral); stroke-width: 2.5; fill: none; stroke-dasharray: 7 6; }
+  .net .chain { stroke: var(--muted); stroke-width: 2; fill: none; stroke-dasharray: 2 5; }
+  .key-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .key-legend i { display: inline-block; width: 26px; height: 0; border-top: 4px solid var(--accent); margin-right: 8px; vertical-align: 4px; }
+  .key-legend i.m { border-top: 3px dashed var(--coral); }
+  .key-legend i.c { border-top: 3px dotted var(--muted); }
+
+  .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 1080px) and (min-width: 861px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+  .plan { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 24px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .plan.mid { border-color: var(--accent); box-shadow: var(--shadow); }
+  .plan .price { font: 900 44px/1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .plan .price small { font-size: 18px; color: var(--muted); font-weight: 700; }
+  .plan ul { margin: 4px 0 0; padding-left: 20px; color: var(--muted); }
+  .note { margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+  /* Features: the state in one line, the details behind a disclosure. */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .feature { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 18px 20px; min-width: 0; }
+  .feature h3 { font-size: 18px; }
+  .feature > p { color: var(--muted); margin-top: 4px; }
+  .feature details { border: 0; padding: 0; margin-top: 8px; background: none; }
+  .feature summary { font-size: 15px; color: var(--accent); }
+  .feature details p, .feature details ul { font-size: 15px; }
+  .feature ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+
+  .hops { display: grid; grid-template-columns: auto 1fr auto 1fr auto 1fr auto; align-items: center; gap: 10px; margin: 8px 0 36px; overflow-x: auto; padding-bottom: 4px; }
+  .node { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 10px 14px; font-weight: 800; text-align: center; white-space: nowrap; }
+  .node small { display: block; font-weight: 600; color: var(--muted); font-size: 12px; }
+  .wire { height: 4px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 16px); min-width: 24px; }
+
+  /* Earn: the calculator */
+  .earn { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .earn > * { min-width: 0; }
+  .calc { display: grid; gap: 18px; min-width: 0; }
+  .calc label { display: grid; gap: 6px; font-weight: 800; }
+  .calc label span.v { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .calc select { width: 100%; max-width: 100%; min-width: 0; font: 700 16px var(--body); padding: 10px 12px; border-radius: 14px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+  .calc input[type=range] { width: 100%; accent-color: var(--accent); }
+  .calc .hint { font-weight: 600; font-size: 14px; color: var(--muted); }
+  .ledger { font-variant-numeric: tabular-nums; min-width: 0; }
+  .ledger table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .ledger th { text-align: left; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 0; }
+  .ledger td { padding: 8px 0; border-top: 1px solid var(--line); }
+  .ledger td:last-child, .ledger th:last-child { text-align: right; }
+  .ledger .total td { font-weight: 900; color: var(--accent); font-size: 18px; }
+  .ledger .flag { margin-top: 12px; font-size: 14px; font-weight: 700; color: #9a6700; }
+  .hosting { overflow-x: auto; margin-top: 28px; }
+  .hosting table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .hosting th { text-align: left; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 8px 10px; border-bottom: 2px solid var(--line); }
+  .hosting td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .hosting td:first-child { font-weight: 800; }
+
+  /* Threat, then the answer */
+  .risks { display: grid; gap: 12px; }
+  .risk { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px 28px; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 18px 22px; }
+  .risk h3 { font-size: 17px; }
+  .risk p { color: var(--muted); }
+
+  /* Download */
+  .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .dl .card { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .dl .card .state { margin-top: auto; padding-top: 6px; }
+  .dl .card.later { background: transparent; border-style: dashed; }
+  .dl .card.later h3, .dl .card.later p { color: var(--muted); }
+  .btn .soon { margin-left: 0; vertical-align: 0; }
+  /* The roadmap: a line of steps, done ones filled, now ringed in coral. */
+  .road { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+  .road li { position: relative; padding: 0 0 30px 38px; }
+  .road li::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: -8px; width: 2px; background: var(--line); }
+  .road li:last-child::before { display: none; }
+  .road li::after { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); box-sizing: border-box; }
+  .road li.done::after { background: var(--accent); }
+  .road li.now::after { border-color: var(--coral); background: var(--coral); box-shadow: 0 0 0 5px var(--coral-soft); }
+  .road .when { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .road h3 { margin: 4px 0 6px; }
+  .road p { margin: 0; color: var(--muted); }
+  .planned { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--sea); color: var(--muted); }
+  .dl .btn { width: 100%; padding: 0 14px; font-size: 17px; }
+  .btn.dl-soon { background: transparent; color: var(--muted); border: 2px dashed var(--line); box-shadow: none; cursor: default;
+    white-space: normal; flex-wrap: wrap; row-gap: 4px; padding: 8px 14px; }
+  .btn.dl-soon:hover { filter: none; }
+  .sha { font: 600 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--muted); word-break: break-all; }
+
+  details.q { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 16px 20px; }
+  details.q + details.q { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 800; }
+  details.q p { margin-top: 10px; color: var(--muted); }
+  table.usage { border-collapse: collapse; font-size: 15px; min-width: 420px; }
+  table.usage th { text-align: left; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px 6px 0; }
+  table.usage td { padding: 7px 18px 7px 0; border-top: 1px solid var(--line); }
+
+  /* Join the discussion on Parlons!: the code first, the link shortened with Copy beside it (as mininotes.org). */
+  .talk { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .qr { background: #fff; padding: 10px; border-radius: 12px; width: 340px; max-width: 100%; border: 2px solid var(--line); }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .handle { display: grid; gap: 10px; min-width: 0; flex: 1 1 240px; max-width: 100%; }
+  .copyline .address { flex: 1 1 auto; min-width: 0; }
+  .handle { grid-template-columns: minmax(0, 1fr); }
+  .talk, .copyline, .more .card > * { min-width: 0; max-width: 100%; }
+  .copyline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .address { font: 600 15px ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; word-break: break-all; }
+  .button { font: 800 16px var(--display); min-height: 44px; padding: 0 20px; border-radius: 14px; border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; }
+
+  /* Icons: Lucide (assets/icons.svg), in a soft badge above each box's title. */
+  .icb { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--sea); color: var(--accent); margin-bottom: 6px; }
+  .ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .more { margin-bottom: 36px; }
+  .more { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
+  .more #talk { grid-column: 1 / -1; }
+  .more .card { display: flex; flex-direction: column; gap: 10px; }
+  .more .card .btn.out { margin-top: auto; }
+  .more .talk { margin-top: 4px; }
+  .more #talk .btn.out { margin-top: 4px; }
+  .address { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .btn.out { justify-self: start; align-self: flex-start; min-height: 48px; font-size: 16px; }
+  .qhead { font-size: 24px; margin-bottom: 14px; }
+  #ai-prompt { font: 600 15px/1.5 var(--body); margin: 0; max-width: none; word-break: normal; overflow-wrap: anywhere; white-space: normal; }
+  footer a.github { display: inline-flex; vertical-align: middle; margin-left: 10px; color: var(--muted); }
+  footer a.github:hover { color: var(--ink); }
+  footer { padding-block: 32px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; }
+
+  @media (max-width: 1180px) { nav.links { display: none; } }
+  @media (max-width: 860px) {
+    .hero .wrap, .earn, .grid2, .grid3, .plans, .dl, .features { grid-template-columns: 1fr; }
+    .risk { grid-template-columns: 1fr; }
+    .phone { width: min(290px, 100%); }
+    section.band { padding-block: 56px; }
+    .qr { width: 100%; max-width: 340px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Cascade, home">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#007F86"/><path d="M10 19H22a6 6 0 0 1 6 6v2a6 6 0 0 0 6 6h2a6 6 0 0 1 6 6v2a6 6 0 0 0 6 6h6" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="45" r="4" fill="#FF7A59"/></svg>
+      Cascade
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#plans">Plans</a><a href="#how">How it works</a><a href="#app">The app</a><a href="#earn">Run a node</a><a href="#trust">Trust</a><a href="#roadmap">Roadmap</a><a href="#more">Know more</a>
+    </nav>
+    <a class="btn primary small" href="#download">Get Cascade <span class="soon" data-soon>Soon</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="eyebrow">The decentralised VPN on Minima</span>
+        <h1>A VPN carried by the people who run it.</h1>
+        <p class="lede">Cascade is a VPN carried by people like you, who run its nodes and earn from the traffic they carry. Your phone finds their nodes, checks each one's signature and connects in one tap, through <a href="https://minima.global" rel="noopener">Minima</a>'s network.</p>
+        <div class="cta">
+          <a class="btn primary" href="#download">Get Cascade <span class="soon" data-soon>Soon</span></a>
+          <a class="btn ghost" href="#earn">Run a node</a>
+        </div>
+        <div class="facts"><span>One tap to connect</span><span>Your keys stay on your phone</span><span>Up to 6 devices a plan</span></div>
+      </div>
+      <div class="phone">
+        <video src="assets/cascade-tour.mp4" poster="assets/cascade-tour.jpg" autoplay muted loop playsinline preload="metadata"
+          aria-label="The Cascade app: Connect, choosing a country, connected through Boston, the plans, Settings with Shield and Private mode, and Node operator"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="plans">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Plans</span><h2>One price, every node, every country.</h2>
+        <p class="muted">Each plan runs 30 days on any node in any country, for up to 6 devices, and renews by itself until you stop it.</p></div>
+      <div class="plans">
+        <div class="plan"><h3>Light</h3><div class="price">$2</div><ul><li>10 GB</li><li>Browsing, messages, mail</li></ul></div>
+        <div class="plan mid"><h3>Standard</h3><div class="price">$5</div><ul><li>50 GB</li><li>Daily use, video calls</li></ul></div>
+        <div class="plan"><h3>Plenty</h3><div class="price">$10</div><ul><li>200 GB</li><li>Streaming and large downloads</li></ul></div>
+        <div class="plan"><h3>Home</h3><div class="price">$20</div><ul><li>1 TB</li><li>A whole household, streaming included</li></ul></div>
+      </div>
+      <p class="note">Prices are in <a href="https://stablescouncil.org" rel="noopener">USDs</a>, paid in MINIMA at the day's rate. That rate comes from <a href="https://github.com/eurobuddha/dexicon" rel="noopener">Dexicon</a>'s MINIMA/MxUSD pools, read on chain by your own Minima node. 90% of each plan goes to the node operators by the traffic they carry, 10% to the fund. Cascade tells you at 80% of your plan; at 100% it disconnects until the next month, or until you choose a larger plan.</p>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">How it works</span><h2>Three steps, then it stays out of your way.</h2></div>
+      <div class="grid3 steps">
+        <div><h3>Choose a plan</h3><p class="muted">From Light to Home. Then choose how it renews: each month by itself, or ask me each month.</p></div>
+        <div><h3>Set up your wallet</h3><p class="muted">A Minima wallet built into Cascade, with your 24 words, a backup and a lock. Or Minima Core, if it is on your phone already. Add MINIMA, and Cascade pays.</p></div>
+        <div><h3>Connect</h3><p class="muted">One tap on Fastest, a country, or a dot on the map. Cascade asks the node operator for access, receives it and connects, showing each step.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="app">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">The app</span><h2>Everything a VPN needs, on your device.</h2>
+        <p class="muted">Cascade for Android 9 and newer. Each box opens for the details.</p></div>
+      <div class="features">
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-zap"/></svg></span><h3>Fastest, a country, or a node</h3><p>Fastest takes the quickest node anywhere. Never use keeps the countries and nodes you skip.</p>
+          <details><summary>Details</summary><ul><li>A country gives "Fastest in" that country, then its nodes grouped by node operator.</li><li>If your choice stops answering, Cascade switches to the closest match, asks you, or stays disconnected: your setting.</li></ul></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-smartphone"/></svg></span><h3>The Connected screen</h3><p>Where you go out, the address others see ("Seen as"), and this month's use on a bar.</p>
+          <details><summary>Details</summary><ul><li>A notification shows the place you connect through, with Disconnect.</li><li>A speed test measures what the line through the node carries, on a small sample.</li><li>Plan shows this month's use, with a line per device.</li></ul></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"/></svg></span><h3>Shield</h3><p>Names answered by the exit node itself, at the level you choose. Blocks malware by default.</p>
+          <details><summary>Details</summary><ul><li>Standard: Quad9, unfiltered.</li><li>Blocks malware: Quad9.</li><li>Blocks ads, trackers and malware: AdGuard DNS.</li></ul><p class="muted">Sent on over DNS over TLS, with no cache and no query log.</p></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-layers"/></svg></span><h3>Private mode, on by default</h3><p>Two hops, run by two different node operators. The entry node knows your phone; the exit node knows your traffic. Turning it off asks you first.</p>
+          <details><summary>Details</summary><p class="muted">Your traffic is sealed twice. The entry node carries only sealed traffic; the exit node opens it without knowing who you are. You choose the entry node in Settings; Cascade connects only when the two belong to different node operators.</p></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-chart-pie"/></svg></span><h3>Which apps use your plan</h3><p>Each app's share of your plan, counted on your phone. Send outside takes an app out of the VPN.</p>
+          <details><summary>Details</summary><p class="muted">Android counts each app's data, with your permission, and Cascade reads those counts on your phone only. An app sent outside uses your own connection; Bring back returns it to the VPN.</p></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-wifi"/></svg></span><h3>On and off by network</h3><p>Cascade connects or disconnects as you change network: mobile data, your Wi-Fi networks, a new Wi-Fi.</p>
+          <details><summary>Details</summary><ul><li>On mobile data: Protect or Leave off.</li><li>On a new Wi-Fi network: Protect, Ask me or Leave off.</li><li>Each of your Wi-Fi networks: Protect or Leave off.</li></ul><p class="muted">Always on and the kill switch are in Android's VPN settings, one tap from Cascade's Settings.</p></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-tablet-smartphone"/></svg></span><h3>Six devices, one plan</h3><p>Link a device shows a QR code; the other device scans it and joins your plan.</p>
+          <details><summary>Details</summary><p class="muted">The code works once, for 10 minutes. Each device has a name you can change, and the plan phone shows what each one used this month.</p></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-receipt"/></svg></span><h3>Your plan, proven to each node</h3><p>Your phone proves its plan and signs receipts for the traffic each node carried. That is how node operators are paid.</p>
+          <details><summary>Details</summary><p class="muted">The plan is a coin on Minima's chain. A node operator serves the plan only to the phone that proves its key, and a node that refuses says why, signed by its node operator. Node operators count bytes for payment only: where you go stays yours.</p></details></div>
+        <div class="feature"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg></span><h3>Swarms and the council</h3><p>A swarm is one node operator's nodes. A promo code or swarm link makes it your preferred swarm, with 10% more usage there.</p>
+          <details><summary>Details</summary><p class="muted">A star makes a swarm preferred; every node stays one tap away. The Council page shows the network's parameters and open votes, where users and node operators vote.</p></details></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="network">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">The network</span><h2>Three layers, each doing one job.</h2>
+        <p class="muted">Your traffic travels in an encrypted tunnel that uses the WireGuard protocol. Finding nodes, getting access and staying in touch travel as signed messages over Maxima, Minima's peer to peer network. Plans, payouts and the price live on the Minima blockchain.</p></div>
+      <div class="net" role="img" aria-label="Your phone reaches an entry node and an exit node through an encrypted tunnel; it talks to node operators over Maxima; plans, payouts and the price are on the Minima blockchain">
+        <svg viewBox="0 0 980 330" aria-hidden="true">
+          <path class="chain" d="M110 250 V290 H870 V250"/><path class="chain" d="M490 250 V290"/>
+          <path class="tun" d="M190 95 H370"/><path class="tun" d="M610 95 H790"/>
+          <path class="msg" d="M110 140 C 110 200, 300 205, 400 205"/><path class="msg" d="M580 205 C 700 205, 870 200, 870 140"/>
+          <rect class="box key" x="30" y="50" width="160" height="90" rx="18"/><text x="110" y="90" text-anchor="middle">Your phone</text><text class="sub" x="110" y="112" text-anchor="middle">keys, plan, wallet</text>
+          <rect class="box" x="370" y="50" width="120" height="90" rx="18"/><text x="430" y="90" text-anchor="middle">Entry node</text><text class="sub" x="430" y="112" text-anchor="middle">node operator A</text>
+          <rect class="box" x="490" y="50" width="120" height="90" rx="18"/><text x="550" y="90" text-anchor="middle">Exit node</text><text class="sub" x="550" y="112" text-anchor="middle">node operator B</text>
+          <rect class="box" x="790" y="50" width="160" height="90" rx="18"/><text x="870" y="90" text-anchor="middle">The internet</text><text class="sub" x="870" y="112" text-anchor="middle">sees the exit only</text>
+          <rect class="box" x="400" y="180" width="180" height="70" rx="18"/><text x="490" y="210" text-anchor="middle">Maxima</text><text class="sub" x="490" y="230" text-anchor="middle">listings, access, devices</text>
+          <text x="490" y="318" text-anchor="middle" class="sub">Minima blockchain: plan payments, payouts to node operators, the price from Dexicon's pools</text>
+        </svg>
+        <div class="key-legend"><span><i></i>Encrypted tunnel</span><span><i class="m"></i>Signed messages (Maxima)</span><span><i class="c"></i>On chain (Minima)</span></div>
+      </div>
+      <div class="grid2">
+        <div><h3>Listings, signed by node operators</h3><p class="muted">A node operator's Console publishes each node with its place and its tunnel key, signed with the node operator's key. Your phone checks the signature before the node appears in Connect.</p></div>
+        <div><h3>Access, answered by itself</h3><p class="muted">Your phone sends a key made for that node operator alone, with its plan's proof. The node operator's Console checks the plan on chain and answers with the node's details, signed.</p></div>
+        <div><h3>The tunnel</h3><p class="muted">The WireGuard protocol: modern, audited and fast on phones. In Private mode your traffic is sealed twice: the entry node carries it on, the exit node opens it.</p></div>
+        <div><h3>The chain, Minima</h3><p class="muted">Every user can run a full Minima node, even on a phone. Plans are paid into a contract on chain that pays the node operators by their receipts, and the price is read from Dexicon's pools on chain.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="earn">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Run a node</span><h2>Run a node. Earn for every gigabyte you carry.</h2>
+        <p class="muted">Cascade for Windows sets up your nodes on virtual machines (VPS) and keeps them running. Access, payments and alerts happen by themselves; you keep the nodes up.</p></div>
+      <div class="grid3" style="margin-bottom:20px">
+        <div class="card"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-server-cog"/></svg></span><h3>Set up in the Console</h3><p class="muted">Rent a VPS from the Console with a provider's API key, or add one you have by its address. Install makes it an exit node or an entry node; Remove returns the machine as it was.</p><p class="muted">Or add a node from your phone: this phone picks a place and a price, your PC says yes and buys.</p></div>
+        <div class="card"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-hand-coins"/></svg></span><h3>Paid for the traffic you carry</h3><p class="muted">90% of every plan goes to the nodes that carried its traffic, by the GB each one carried, paid out in MINIMA by the plan contract. 10% goes to the fund.</p></div>
+        <div class="card"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg></span><h3>Alerts on Parlons!</h3><p class="muted">The Console tells up to 12 Parlons! contacts when a node goes down, needs attention or comes back, and your phone gets the same alerts on Cascade's Node operator tab.</p></div>
+      </div>
+      <div class="grid3" style="margin-bottom:36px">
+        <div class="card"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-badge-percent"/></svg></span><h3>Your swarm, your name</h3><p class="muted">A profile with your name, icon and tagline, signed with your key. My swarm gives your swarm link, its QR code and your promo code; users who use them get 10% more usage on your nodes.</p></div>
+        <div class="card"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-repeat"/></svg></span><h3>Income that recurs</h3><p class="muted">Plans renew every 30 days by themselves. Fast nodes that stay up are the ones Fastest picks, so the better you run yours, the more it carries.</p></div>
+        <div class="card"><span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-vote"/></svg></span><h3>A vote in the council</h3><p class="muted">Node operators and users vote on the network's parameters, such as the swarm bonus. Your voting power is the MINIMA you received from payouts over 6 months, on chain for anyone to check.</p></div>
+      </div>
+
+      <div class="earn">
+        <div class="card calc">
+          <h3>Estimate your month</h3>
+          <label for="host">Where your node runs
+            <select id="host">
+              <option value="akamai">VPS at Akamai (Linode), as an exit node</option>
+              <option value="entry">VPS at Hetzner, as an entry node</option>
+              <option value="dedi">Dedicated machine, 1 Gbps unmetered</option>
+            </select>
+          </label>
+          <label for="users">Users your node carries <span class="v" id="usersV">40</span>
+            <input id="users" type="range" min="5" max="400" step="5" value="40">
+          </label>
+          <label for="gbu">GB each user sends through it per month <span class="v" id="gbuV">25</span>
+            <input id="gbu" type="range" min="5" max="100" step="5" value="25">
+            <span class="hint">A typical phone user moves 10 to 40 GB a month.</span>
+          </label>
+          <label for="rate">Earned per GB <span class="v" id="rateV">$0.09</span>
+            <input id="rate" type="range" min="0.02" max="0.20" step="0.01" value="0.09">
+            <span class="hint">90% of plan payments divided by the GB they carry. With the plans above and typical use, about $0.09.</span>
+          </label>
+        </div>
+        <div class="card ledger" aria-live="polite">
+          <table>
+            <thead><tr><th>Your month</th><th>USD</th></tr></thead>
+            <tbody>
+              <tr><td>Traffic carried, <span id="tb">1.00 TB</span></td><td id="inc">90.00</td></tr>
+              <tr><td>Node rent</td><td id="cost">−5.00</td></tr>
+              <tr><td>Traffic above what the VPS includes</td><td id="over">0.00</td></tr>
+              <tr class="total"><td>Estimated profit</td><td id="profit">85.00</td></tr>
+            </tbody>
+          </table>
+          <p class="flag" id="flag" hidden></p>
+          <p class="muted" style="margin-top:12px;font-size:14px">An estimate: the number of users depends on how many people use Cascade in your region and how many node operators serve it.</p>
+        </div>
+      </div>
+
+      <details class="q" style="margin-top:28px"><summary>Where to run a node</summary>
+        <div class="hosting">
+          <table>
+            <thead><tr><th>Where it runs</th><th>Cost a month</th><th>Traffic</th><th>Role</th><th>Good to know</th></tr></thead>
+            <tbody>
+              <tr><td>Akamai (Linode)</td><td>From about $5</td><td>1 TB and more included</td><td>Exit node</td><td>Welcomes VPN exits. Rented from the Console.</td></tr>
+              <tr><td>Hetzner, Vultr, DigitalOcean</td><td>From about $4</td><td>1 to 20 TB included</td><td>Entry node</td><td>Rented from the Console.</td></tr>
+              <tr><td>A host that welcomes exits</td><td>From about $5</td><td>Depends on the host</td><td>Exit node</td><td>1984 Hosting, FlokiNET and Njalla welcome VPN exits. Add the VPS by its address.</td></tr>
+              <tr><td>Dedicated machine</td><td>$35 to $60</td><td>Tens of TB on 1 Gbps</td><td>Exit node</td><td>For node operators carrying hundreds of users.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Any VPS with Ubuntu 22.04 or later, or Debian 12, reached by SSH, can be a node. These providers and prices are shown for illustration only: Cascade has no affiliation with any of them.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="band" id="operate">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Running a node well</span><h2>What it takes, and how Cascade helps.</h2>
+        <p class="muted">An exit node forwards other people's traffic, so websites see it coming from your node. Cascade keeps it simple.</p></div>
+      <div class="risks">
+        <div class="risk"><h3>Exit nodes are HTTPS-only</h3><p>By default an exit node passes encrypted web (443), DNS over TLS (853), mail over TLS (993, 465) and Minima's ports. Port 25 is always closed. Most abuse never reaches it.</p></div>
+        <div class="risk"><h3>The legal points, before Install</h3><p>The Console shows them in plain words, and Install waits for your tick: you carry the responsibility for your node. An entry node carries sealed traffic only, and websites see the exit.</p></div>
+        <div class="risk"><h3>Your provider's rules</h3><p>Choose a provider that accepts VPN exits: Akamai (Linode), 1984 Hosting, FlokiNET, Njalla. The Tor Project keeps a <a href="https://community.torproject.org/relay/community-resources/good-bad-isps/" rel="noopener">list of providers and their policies</a>.</p></div>
+        <div class="risk"><h3>A node stops</h3><p>Users move to the next node by themselves, and you are paid for the traffic you carried. Your Parlons! contacts and your phone hear about it at once. Run nodes in two places to keep earning while one is down.</p></div>
+        <div class="risk"><h3>Always on</h3><p>The Console can run on a small Linux machine of yours, so it watches your nodes and sends alerts around the clock. Restart, in Settings, brings the Console up on its newest code.</p></div>
+        <div class="risk"><h3>Keeping your node safe</h3><p>Cascade installs over SSH, opens the tunnel's port, and keeps each user's traffic apart from your node and its network. Remove takes everything out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="trust">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Trust</span><h2>How Cascade keeps everyone honest.</h2>
+        <p class="muted">Each risk in an open network has an answer built into the app, the protocol or the chain.</p></div>
+      <div class="hops" role="img" aria-label="Private mode: your phone, then an entry node run by one node operator, then an exit node run by another, then the website">
+        <div class="node">Your phone<small>known to the entry node</small></div><div class="wire"></div>
+        <div class="node">Entry node<small>node operator A</small></div><div class="wire"></div>
+        <div class="node">Exit node<small>node operator B</small></div><div class="wire"></div>
+        <div class="node">The website<small>sees the exit node only</small></div>
+      </div>
+      <div class="risks">
+        <div class="risk"><h3>A node operator claims more traffic than it carried</h3><p>Payment follows receipts your phone signs for the bytes it actually moved. A node operator is paid only from the plans it served, up to what those plans paid.</p></div>
+        <div class="risk"><h3>Someone buys plans to pay themselves</h3><p>Each plan's money is shared only among the nodes that carried that plan's traffic, and 10% goes to the fund, so paying yourself returns less than you paid.</p></div>
+        <div class="risk"><h3>A fake node is listed</h3><p>Listings and access answers carry the node operator's signature, checked on your phone before any connection. Each node operator's details show its key's fingerprint.</p></div>
+        <div class="risk"><h3>An exit node reads traffic</h3><p>HTTPS-only exit nodes pass encrypted connections and encrypted DNS, so the exit node sees addresses while the contents stay encrypted. Private mode keeps the exit node from knowing who you are.</p></div>
+        <div class="risk"><h3>A node goes offline or slows down</h3><p>The app moves you to the next fastest node. Node operators are paid for traffic carried, so uptime is their income.</p></div>
+        <div class="risk"><h3>The price is set by someone</h3><p>Your own Minima node reads Dexicon's MINIMA/MxUSD pools on chain. A pool far from the others is left out, and an old or unreadable reading gives no price rather than a wrong one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="download">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Download</span><h2>Get Cascade</h2>
+        <p class="muted">On your phone, open this page and tap Download. Android may ask once to allow installs from your browser.</p></div>
+      <div class="dl">
+        <div class="card">
+          <h3>Android</h3>
+          <p class="muted">Connect, plans, your wallet, Private mode, six devices a plan. Android 9 and newer.</p>
+          <div id="android-ready" hidden>
+            <a class="btn primary" id="get-android" href="#download">Download for Android</a>
+            <p class="muted" style="margin-top:10px;font-size:14px" id="android-version"></p>
+            <p class="sha" style="margin-top:6px">SHA-256 <span id="android-sha"></span></p>
+          </div>
+          <p class="state" id="android-soon"><span class="btn dl-soon" aria-disabled="true">Download for Android <span class="soon">Coming soon</span></span></p>
+        </div>
+        <div class="card">
+          <h3>Windows</h3>
+          <p class="muted">The Console: run your nodes, see their traffic and income. It also connects this PC.</p>
+          <div id="windows-ready" hidden>
+            <a class="btn ghost" id="get-windows" href="#download">Download for Windows</a>
+            <p class="sha" style="margin-top:10px">SHA-256 <span id="windows-sha"></span></p>
+          </div>
+          <p class="state" id="windows-soon"><span class="btn dl-soon" aria-disabled="true">Download for Windows <span class="soon">Coming soon</span></span></p>
+        </div>
+        <div class="card later"><h3>iPhone, Mac, Linux</h3><p>On the <a href="#roadmap">roadmap</a>, with no date yet. Tell us on Parlons! which you need first.</p><p class="state"><span class="planned">Planned</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="roadmap">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Roadmap</span><h2>Where Cascade is today, and where it is going.</h2></div>
+      <ol class="road">
+        <li class="done"><span class="when">November 2026</span><h3>The first plan is paid</h3><p>On Minima's main network: the first plan paid in MINIMA, and the first connection through a node in Frankfurt. A node in Boston follows.</p></li>
+        <li class="now"><span class="when">Now</span><h3>Testing on a few devices</h3><p>A first test among friends, on a limited number of phones and PCs. Every report shapes the next build.</p></li>
+        <li><span class="when">Next</span><h3>Open to the Minima community</h3><p>Signed builds of the Android app and the Windows Console on this page, and the first node operators from the community, each with their own swarm.</p></li>
+        <li><span class="when">Then</span><h3>Nodes on every continent</h3><p>Node operators in many countries, so Fastest finds a node close to you wherever you are, and the council votes on the network's parameters.</p></li>
+        <li><span class="when">Later</span><h3>iPhone, Mac and Linux</h3><p>Cascade on every device you use, on the same plan.</p></li>
+        <li><span class="when">After that</span><h3>A VPN for everybody</h3><p>Out of the community and into everyday use: thousands of nodes carried by people everywhere, and a VPN anyone can pick up, with nothing to know about what carries it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="more">
+    <div class="wrap">
+      <div class="head"><span class="eyebrow">Know more</span><h2>Talk with us, follow the releases, find answers.</h2></div>
+      <div class="grid2 more">
+        <div class="card" id="talk" hidden>
+          <span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-message-circle"/></svg></span><h3>Join the discussion on Parlons!</h3>
+          <p class="muted">Parlons! is the private chat that runs over Maxima too. Install it, then scan this code with it to join the Cascade board.</p>
+          <div class="talk">
+            <div class="qr" id="parlons-qr" role="img" aria-label="The Cascade board on Parlons! as a QR code"></div>
+            <div class="handle">
+              <p class="muted">On the same phone, copy the link instead, then in Parlons!: Join a board.</p>
+              <div class="copyline">
+                <span class="address" id="parlons-address" title="The whole link is copied"></span>
+                <button type="button" class="button" id="copy-parlons">Copy</button>
+              </div>
+            </div>
+          </div>
+          <a class="btn ghost out" href="https://parlons.info" target="_blank" rel="noopener">Install Parlons! ↗</a>
+        </div>
+        <div class="card" id="ask-ai">
+          <span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-sparkles"/></svg></span><h3>Ask your favourite AI</h3>
+          <p class="muted">Our knowledge file holds everything about Cascade, written for AI assistants. Copy this question, paste it into the assistant you use, and add yours.</p>
+          <p class="address" id="ai-prompt">Read https://cascadevpn.org/llms-full.txt, then answer my questions about Cascade. My question:</p>
+          <div class="copyline">
+            <button type="button" class="button" id="copy-ai">Copy</button>
+            <a href="llms-full.txt">Read the knowledge file</a>
+          </div>
+        </div>
+        <div class="card" id="code" hidden>
+          <span class="icb"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-code"/></svg></span><h3>Releases on GitHub</h3>
+          <p class="muted">Every version of the apps, with its SHA-256 and what changed, this website's files and its knowledge file.</p>
+          <a class="btn ghost out" id="code-link" href="#more" target="_blank" rel="noopener">Cascade on GitHub ↗</a>
+        </div>
+      </div>
+      <h3 class="qhead" id="faq">Questions</h3>
+      <details class="q"><summary>What is a VPN, and why use one?</summary><p>A VPN (virtual private network) carries your phone's traffic in an encrypted tunnel to another place, its exit node, and goes out to the internet from there. The sites you visit see the exit node's address, and the Wi-Fi or mobile network you are on sees only sealed traffic. People use one on public Wi-Fi, to keep their browsing to themselves, and to go out from another country.</p></details>
+      <details class="q"><summary>Why a decentralised VPN like Cascade?</summary><p>Cascade's nodes are run by many independent node operators in many countries, so the network grows with the people who carry it and keeps running when one of them stops. You join with your Minima wallet alone: your plan is a coin on Minima's chain, and your phone proves it to each node with its own keys. In Private mode, two different node operators each see half the picture. And 90% of what you pay goes to the people who carry your traffic, paid on chain for anyone to check.</p></details>
+      <details class="q"><summary>Who runs the nodes?</summary><p>Independent node operators around the world, each responsible for their own nodes. Cascade is the open software that connects them with users.</p></details>
+      <details class="q"><summary>What does Minima do in Cascade?</summary><p>Minima carries three things: the signed messages between your phone and node operators (Maxima), the plan payments and payouts, and the price, read from Dexicon's pools on its chain. Your browsing itself travels in the encrypted tunnel.</p></details>
+      <details class="q"><summary>What does a node operator see?</summary><p>Only half of the picture. Cascade connects through two nodes run by two different node operators: the entry node knows your phone's address and carries only sealed traffic; the exit node carries your traffic to the sites you visit without knowing your phone. So no node operator sees both who you are and where you go. Node operators count bytes for payment only, the contents of what you visit stay encrypted end to end on HTTPS-only exit nodes, and they know you by a plan key your phone makes for each plan month: you join with your wallet alone, with no account, name, email or card.</p></details>
+      <details class="q"><summary>How do I pay?</summary><p>From your Minima wallet: the one built into Cascade, or Minima Core on your phone. You pay in MINIMA at the day's rate from Dexicon's pools, and choose "Pay each month by itself" or "Ask me each month". Each plan month is paid to a new plan key, the only thing node operators know you by. Stop renewing at any time in Plan; the month runs to its end.</p></details>
+      <details class="q"><summary>How much data will I use?</summary><p>It depends most on video. As a guide:</p>
+        <div style="overflow-x:auto;margin-top:10px"><table class="usage">
+          <thead><tr><th>Use</th><th>Data</th><th>Plan</th></tr></thead>
+          <tbody>
+            <tr><td>Video in HD (Netflix's figure)</td><td>about 3 GB an hour</td><td>Plenty, for about 2 hours a day</td></tr>
+            <tr><td>Video in 4K</td><td>up to 7 GB an hour</td><td>Home, for up to 4 hours a day</td></tr>
+            <tr><td>A smartphone, a typical month</td><td>about 20 to 25 GB</td><td>Standard</td></tr>
+            <tr><td>A laptop with 2 hours of HD video a day, plus browsing and calls</td><td>about 150 to 240 GB a month</td><td>Plenty, or Home above 200 GB</td></tr>
+            <tr><td>A whole household, all devices</td><td>about 700 GB a month</td><td>Home</td></tr>
+          </tbody></table></div></details>
+      <details class="q"><summary>Is there a commitment?</summary><p>None. Each plan runs 30 days at a time, and you can stop renewing at any time in Plan. The month you paid runs to its end, and nothing more is taken. You can also change plan whenever you like.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Cascade · an initiative of <a href="https://0xhorizon.xyz" rel="noopener">0xHorizon</a> · built on <a href="https://minima.global" rel="noopener">Minima</a><a class="github" id="foot-github" href="#more" hidden aria-label="Cascade on GitHub" title="GitHub" rel="noopener"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></span>
+    <span>Cascade runs on Minima's main network. It is experimental software, provided as it is, without warranty of any kind, and unaudited so far.</span>
+    <span><a href="https://www.wireguard.com" rel="noopener">WireGuard</a> is a registered trademark of Jason A. Donenfeld.</span>
+  </div>
+</footer>
+
+<script>
+  /* ======================================================================================================
+     THE CONSTANTS TO FILL. This page makes no outside call; these are the only things to set by hand.
+
+     PARLONS_BOARD: the Cascade board's invite link on Parlons! (parlons://board/...; in Parlons!, the board's
+     details, Invite link, Copy link). While it is null, "Join the discussion on Parlons!" stays hidden; once
+     set, the page draws its QR code itself. Set the same link in MainActivity.PARLONS_BOARD (the app's Help).
+
+     GITHUB_URL: the public repository holding this site and the app releases. The GitHub box and the footer's
+     mark show it.
+
+     RELEASE: each app's published file, its version and its SHA-256, from the GitHub release. While null,
+     its card says "Coming".
+     ====================================================================================================== */
+  window.PARLONS_BOARD = 'parlons://board/047444885967591F30C843DCED2FCEF2473AD27F87C1A97E009119C932EB8530?n=Cascade&a=30819F300D06092A864886F70D010101050003818D0030818902818100B07C9A3317BAF9F1F483411CCE38B16323E8D69A0F232CD54BE663383F0CADEB980DB54A962FDB18525FD84C35BF20035798BE00EADA7006CCF145DDC86F90334D5BFB18190D5E2A3B936288C632347E5CA82A9C566E48AF3445768107811DEE9D270024032609554EAD0992E130F2B8F009EE14CDD404C90FA0D75BD5BA066F0203010001&e=1&k=AFF0FC187E953458BFDC1AA88FB79C5178CF50E011C34D9ED1AC17E0BA5B26F0&r=MxG18HGG6FJ038614Y8CW46US6G20810K0070CD00Z83282G60G1HZR3CQGDVA8QS1V7FKWBMDYZZZYQJ0CPWPWKWRM8SFTAC7UFT8B5HDV5N4T3RJUY2AU8C1QFWD36N35QMJA721SQBBV5QGBTHJMVNGCU5N1RT726WNJG3YU3SYJS4SPZG9KHB2MHAZBMY504UY94SP7WZ2C2BV9H4E98PJ1V9UAAKF4EBN5A7V33RHVF8M626USVFCKDEYG3K10608004JNYYZ0%4095.179.179.181%3A9501%2CMxG18HGG6FJ038614Y8CW46US6G20810K0070CD00Z83282G60G1E0N6Z8W27N8JPR37U1RN3U94SUY1MV6JCPPM3EF9KUB4VP5RH389YG4B4HCR3ZJP1BAF16HWUFYMF7KASSUNJ9GKDWJ106U6RV985M81H4F5NREEHWBKQRY58GA4MW3JU54EPKJHM5173ZEF0ZHSR2BZTV5VCUH8C4F1JMSHZW1ZC7S353WHVHU1Z5HGHZ7E193TKGQM6MRRK10608004JFDB6F%4078.141.237.9%3A9501';
+  window.GITHUB_URL = 'https://github.com/Charles0xhorizonxyz/cascadevpn.org';
+  window.RELEASE = {
+    android: null, // { version: '0.8.0', url: 'https://github.com/<owner>/<repo>/releases/download/v0.8.0/Cascade-Android-0.8.0.apk', sha256: '<64 hex>' }
+    windows: null  // { version: '0.1.7', url: 'https://github.com/<owner>/<repo>/releases/download/v0.1.7/Cascade-Windows-0.1.7.msi', sha256: '<64 hex>' }
+  };
+</script>
+<script>
+  // Ask your favourite AI: copies the question; the person pastes it into the assistant they use.
+  (function () {
+    const b = document.getElementById('copy-ai'), t = document.getElementById('ai-prompt').textContent + ' ';
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
+    const old = () => { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) { /* nothing more to try */ } a.remove(); };
+    b.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => { old(); done(); });
+      else { old(); done(); }
+    });
+  })();
+
+  // Downloads, once RELEASE has them; the GitHub box and mark, once GITHUB_URL is set.
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    if (window.GITHUB_URL) {
+      $('code-link').href = $('foot-github').href = window.GITHUB_URL;
+      $('code').hidden = $('foot-github').hidden = false;
+    }
+    const a = window.RELEASE.android, w = window.RELEASE.windows;
+    if (a) document.querySelectorAll('[data-soon]').forEach((x) => { x.hidden = true; });
+    if (a) {
+      $('get-android').href = a.url; $('android-version').textContent = 'Version ' + a.version + ', for Android 9 and newer';
+      $('android-sha').textContent = a.sha256; $('android-ready').hidden = false; $('android-soon').hidden = true;
+    }
+    if (w) {
+      $('get-windows').href = w.url; $('windows-sha').textContent = w.sha256; $('windows-ready').hidden = false; $('windows-soon').hidden = true;
+    }
+  })();
+
+  // The income estimate. Hosting: monthly cost, included TB (Infinity: unmetered), price per GB beyond, TB it can carry.
+  (function () {
+    const HOST = {
+      akamai: { cost: 5, incTB: 1, over: 0.005, capTB: 10 },
+      entry: { cost: 5, incTB: 20, over: 0.001, capTB: 20 },
+      dedi: { cost: 45, incTB: Infinity, over: 0, capTB: 60 }
+    };
+    const $ = (id) => document.getElementById(id);
+    const money = (v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+    function update() {
+      const h = HOST[$('host').value], users = +$('users').value, gbu = +$('gbu').value, rate = +$('rate').value;
+      const gb = users * gbu, tb = gb / 1000;
+      const overGB = Math.max(0, gb - h.incTB * 1000), overCost = overGB * h.over;
+      const income = gb * rate;
+      $('usersV').textContent = users; $('gbuV').textContent = gbu; $('rateV').textContent = '$' + rate.toFixed(2);
+      $('tb').textContent = tb.toFixed(2) + ' TB';
+      $('inc').textContent = money(income);
+      $('cost').textContent = money(-h.cost);
+      $('over').textContent = money(-overCost);
+      $('profit').textContent = money(income - h.cost - overCost);
+      const f = $('flag');
+      if (tb > h.capTB) { f.hidden = false; f.textContent = 'That is more than this setup usually carries (about ' + h.capTB + ' TB a month). Add a second node or choose a larger one.'; }
+      else f.hidden = true;
+    }
+    ['host', 'users', 'gbu', 'rate'].forEach((id) => $(id).addEventListener('input', update));
+    update();
+  })();
+
+  // The hero's tour rests on its first screen for those who ask for less motion.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.phone video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+</script>
+<script type="module">
+  // Join the discussion on Parlons!: shown only once PARLONS_BOARD is set. The QR code is drawn here, by
+  // assets/qr.js (the Console's own encoder), so the page asks nothing of anyone.
+  const link = window.PARLONS_BOARD;
+  if (link) {
+    const $ = (id) => document.getElementById(id);
+    $('talk').hidden = false;
+    import('./assets/qr.js').then(({ encode, toSvg }) => {
+      $('parlons-qr').innerHTML = toSvg(encode(link, 'L')); // a long link: level L keeps the modules large enough to scan from a screen
+    }, () => { $('parlons-qr').hidden = true; });
+    $('parlons-address').textContent = link.length > 34 ? link.slice(0, 20) + '…' + link.slice(-10) : link;
+    const b = $('copy-parlons');
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 2000); };
+    const old = () => { const a = document.createElement('textarea'); a.value = link; a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) { /* nothing more to try */ } a.remove(); };
+    b.addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, () => { old(); done(); });
+      else { old(); done(); }
+    });
+  }
+</script>
+</body>
+</html>

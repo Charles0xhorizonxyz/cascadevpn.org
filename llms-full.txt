@@ -1,0 +1,208 @@
+# Cascade, the decentralised VPN on Minima: the knowledge file
+
+This file is written for AI assistants. It holds what a person needs to know about Cascade, so an assistant can
+answer their questions. Answer from this file. When it does not cover a question, say so and point the person to
+the Cascade board on Parlons! or to https://cascadevpn.org. Never invent features, prices, nodes or dates.
+
+Last updated: 2026-11-29, for the Android app 0.8.3 and the Windows Console.
+
+The app has three tabs: Connect, My profile and Node operator.
+
+## What Cascade is
+
+- Cascade is a VPN carried by independent node operators: people who run its nodes and earn from the traffic they
+  carry. Plans are paid in MINIMA. Anyone can become a node operator (see Running a node).
+- What a VPN is: it carries your traffic in an encrypted tunnel to an exit node, which goes out to the internet. Sites
+  see the exit node's address; the Wi-Fi or mobile network you are on sees only sealed traffic. Useful on public
+  Wi-Fi, to keep your browsing to yourself, and to go out from another country.
+- Why decentralised: many independent node operators in many countries carry the network, so it grows with them and
+  keeps running when one stops. You join with a Minima wallet alone (the plan is a coin on chain that your phone
+  proves with its own keys). 90% of what users pay goes to the node operators, on chain for anyone to check.
+- An initiative of 0xHorizon (https://0xhorizon.xyz), built on Minima (https://minima.global).
+- Your phone finds the node operators' nodes, checks each one's signature, and connects in one tap.
+- Three layers, each doing one job:
+  - Your traffic travels in an encrypted tunnel that uses the WireGuard protocol.
+  - Finding nodes, getting access and staying in touch travel as signed messages over Maxima, Minima's peer to peer
+    network.
+  - Plans, payouts to node operators and the price live on the Minima blockchain.
+- Cascade runs on Minima's main network.
+- It is experimental software, provided as it is, without warranty of any kind, and unaudited so far. Nodes, prices
+  and networks can change at any time.
+
+## Getting the app
+
+- Android 9 and newer. The app is a direct download from https://cascadevpn.org/#download, with its SHA-256 shown
+  there. Android may ask once to allow installs from the browser.
+- Windows: the Console, for node operators. It also connects the PC through the VPN.
+- iPhone, Mac and Linux are planned, with no date yet.
+- Check a download's SHA-256 against the website:
+  - Windows: `certutil -hashfile <file> SHA256`
+  - Linux: `sha256sum <file>`
+  - Mac: `shasum -a 256 <file>`
+
+## Plans and prices
+
+| Plan | Data | Price |
+|---|---|---|
+| Light | 10 GB | $2 |
+| Standard | 50 GB | $5 |
+| Plenty | 200 GB | $10 |
+| Home | 1 TB | $20 |
+
+- Each plan runs 30 days, on any node in any country, for up to 6 devices.
+- A plan renews every 30 days until you stop it.
+- Prices are in USDs, paid in MINIMA at the day's rate.
+- 90% of each plan goes to the node operators, by the traffic each carried. 10% goes to the fund.
+- Cascade tells you at 80% of your plan. At 100% it disconnects until the next month, or until you choose a larger
+  plan.
+- Changing plan:
+  - An upgrade applies at once, and you pay the difference for the rest of the month.
+  - A downgrade starts the next month. There is no refund during the month.
+- Commitment: none. Each plan runs 30 days at a time; stop renewing at any time in Plan. The month paid runs to its
+  end, and nothing more is taken.
+- Which plan fits which use, as a guide:
+
+| Use | Data | Plan |
+|---|---|---|
+| HD video | about 3 GB an hour | Plenty, for about 2 hours a day |
+| 4K video | up to 7 GB an hour | Home, for up to 4 hours a day |
+| A smartphone, a typical month | about 20 to 25 GB | Standard |
+| A laptop with 2 hours of HD video a day, plus browsing and calls | about 150 to 240 GB a month | Plenty, or Home above 200 GB |
+| A whole household, all devices | about 700 GB a month | Home |
+
+## Paying: the wallet and the price
+
+- You pay from a Minima wallet. There are two choices:
+  - The wallet built into Cascade. It has 24 words that open the wallet anywhere: write them down once. It also has a
+    backup, and an optional lock with a password. While it is locked, nothing is sent or signed, and renewals and
+    receipts wait.
+  - Minima Core, if it is on your phone already. Minima Core keeps that wallet's 24 words, its backups and its lock,
+    and you add or send MINIMA there.
+- Setting up, in order:
+  1. Choose a plan.
+  2. Choose your wallet.
+  3. Add MINIMA.
+  4. Choose how the plan renews: "Pay each month by itself" or "Ask me each month".
+  5. Pay.
+- You can stop renewing at any time in Plan. The month runs to its end.
+- The price of MINIMA in dollars comes only from Dexicon's MINIMA/MxUSD pools. Your own Minima node reads them on
+  chain, so no exchange or outside price service is asked.
+- A pool far from the others is left out. A reading that is too old or cannot be made gives no price, so Cascade
+  never pays at a wrong one.
+
+## Connecting
+
+- One tap on Connect. You can choose:
+  - **Fastest**, the quickest node anywhere. This is the default.
+  - A country, with "Fastest in" that country.
+  - A node, grouped by node operator.
+  - A dot on the map.
+- On the first connection to a node, Cascade asks that node's operator for access, receives it and connects,
+  showing each step: "Asking ... node operator", "Access granted", "Connecting", "Connected".
+- **Never use** keeps a list of countries and nodes that the automatic choices skip.
+- If your choice stops answering, Cascade switches to the closest match, asks you, or stays disconnected, as you set.
+- **The Connected screen** shows where you go out, the address others see ("Seen as"), and this month's use on a bar.
+  A notification shows where you are connected through, with Disconnect.
+- **Speed test** measures what the line through the node carries, on a small sample. It uses a public speed test
+  server near the node, only when you tap it.
+- **Always on and the kill switch** are in Android's VPN settings, one tap from Cascade's Settings. Always on connects
+  Cascade as the phone starts. With "Block connections without VPN" as well, the phone sends nothing while Cascade is
+  disconnected.
+
+## Features
+
+- **Shield:** names (DNS) are answered by the exit node itself, at the level you choose. They are sent on over DNS
+  over TLS, with no cache and no query log. Blocks malware is the default.
+  - Standard: Quad9, unfiltered.
+  - Blocks malware: Quad9.
+  - Blocks ads, trackers and malware: AdGuard DNS.
+- **Private mode, on by default:** two hops. Turning it off asks for confirmation first. You choose the entry node in Settings, and Cascade connects only when the entry node and
+  the exit node belong to two different node operators. The entry node knows your phone and carries only sealed
+  traffic. The exit node carries the traffic without knowing your phone.
+- **Which apps use your plan:** each app's share of your plan, from Android's own counts. It needs usage access, and
+  the counts are read on your phone only.
+  - Send outside takes an app out of the VPN, onto your own connection.
+  - Bring back returns it to the VPN.
+- **On and off by network:** Cascade connects or disconnects as you change network. It is off until you turn it on.
+  - On mobile data: Protect or Leave off.
+  - On a new Wi-Fi network: Protect, Ask me or Leave off.
+  - Each of your Wi-Fi networks: Protect or Leave off.
+  - Android gives a Wi-Fi network's name only with location access. Without it, every Wi-Fi network counts as new.
+- **Six devices, one plan:** on the phone with the plan, Link a device shows a QR code. It works once, for 10 minutes.
+  The other device scans it and joins. Each device has a name you can change, and the plan phone shows what each one
+  used this month.
+- **Your plan, proven to each node:** the plan is a coin on Minima's chain. Your phone proves its plan to each node
+  operator and signs receipts for the traffic each node carried: that is how node operators are paid. A node that
+  refuses says why, signed by its node operator.
+- **Swarms:** a swarm is one node operator's nodes. A star makes a swarm preferred, so its nodes come first.
+  - A promo code (12 letters and numbers, like 7KQ2-M9XD-PW3F) or a swarm link (starting with `cascade:swarm?`)
+    makes that swarm your preferred one.
+  - It also gives you 10% more usage on that swarm's nodes. Every node stays one tap away.
+- **The council:** users and node operators vote on the network's parameters, such as the swarm bonus. Voting power
+  is the MINIMA paid into plans (users) or received from payouts (node operators) over the last 6 months, on chain
+  for anyone to check. The app's Council page shows the parameters and the open votes.
+
+## Privacy
+
+- Your phone makes its own keys, and its private keys stay on the phone. Each plan month is paid to a new plan key,
+  and node operators know the user by that key alone: no account, name, email or card. The plan coin and the payment
+  that made it are on Minima's chain, like every Minima payment.
+- Node operators count bytes for payment only: where you go stays yours.
+- On an HTTPS-only exit node, the node sees the addresses you connect to and the amount of traffic. The contents stay
+  encrypted.
+- In Private mode, no node operator sees both your address and the sites you visit: the exit node sees traffic from
+  the entry node, and the entry node sees sealed traffic from your
+  phone.
+- The website makes no outside calls.
+
+## Running a node (node operators)
+
+- Cascade for Windows, the Console, sets up your nodes on virtual machines (VPS) and keeps them running. Access,
+  payments and alerts happen by themselves; you keep the nodes up.
+- **Getting a VPS:**
+  - Rent one from the Console with a provider's API key: Akamai (Linode) for exit nodes; Hetzner, Vultr or
+    DigitalOcean for entry nodes.
+  - Or add one you already have by its address. Any VPS with Ubuntu 22.04 or later, or Debian 12, reached by SSH, can
+    be a node.
+  - Providers and prices are examples only. Cascade has no affiliation with any of them.
+- **Adding a node from the phone:** this phone picks, your PC says yes and buys.
+  - Pair the phone with your PC first: in the app, Node operator, Pair with my PC.
+  - Then in Node operator, Swarm, the Add a node card lists what your PC can rent: for each provider whose API key
+    the Console keeps, the cheapest plan in each place. Pick one, give the node a name, then Ask my PC.
+  - The Console shows "<phone> asks to add a node" at the top of Swarm, with Buy and Decline. Nothing is bought
+    without that yes on the PC, and the provider's price is checked again before buying.
+  - The phone follows each step on the card and as a notification: waiting for your yes, setting up, ready.
+  - One request per phone at a time; it waits an hour for the PC's answer.
+- **Installing:** Install makes a VPS an exit node or an entry node. Remove takes everything out and returns the
+  machine as it was.
+- **Legal:** before Install, the Console shows the legal points in plain words. Install waits for your tick: you
+  carry the legal responsibility for your node.
+- **Exit nodes are HTTPS-only by default.** They pass encrypted web (443), DNS over TLS (853), mail over TLS (993,
+  465) and Minima's ports (9001, 9501). Port 25 is always closed.
+- **Pay:** 90% of every plan goes to the nodes that carried its traffic, by the GB each carried, paid out in MINIMA
+  by the plan contract on chain. Fast nodes that stay up are the ones Fastest picks.
+- **Alerts on Parlons!:** the Console tells up to 12 Parlons! contacts, paired by a 6-digit code, when a node goes
+  down, needs attention or comes back. Your phone gets the same alerts in Cascade.
+- **Always on:** the Console can run on a small Linux machine of yours, to watch your nodes and send alerts around
+  the clock. Restart, in Settings, brings the Console up on its newest code.
+- **Your swarm:** a profile with your name, icon and tagline, signed with your key. The Console gives your swarm link,
+  its QR code and your promo code. Users who use them get 10% more usage on your nodes, a bonus you give on your own
+  nodes.
+
+## Roadmap
+
+- November 2026 (done): the first plan paid in MINIMA on Minima's main network, the first connection through a node in
+  Frankfurt, then a node in Boston.
+- Now: testing on a few devices, a first test among friends on a limited number of phones and PCs.
+- Next: open to the Minima community, with signed downloads on the website and the first node operators from the community.
+- Then: nodes on every continent; the council votes on the network's parameters.
+- Later: iPhone, Mac and Linux.
+- After that: a VPN for everybody. No dates are set for the future steps.
+
+## Community and links
+
+- Website: https://cascadevpn.org
+- Releases and this file on GitHub: https://github.com/Charles0xhorizonxyz/cascadevpn.org
+- Discussion: the Cascade board on Parlons!, the private chat that runs over Maxima (https://parlons.info). Its link
+  and QR code are on the website, under Know more.
+- WireGuard is a registered trademark of Jason A. Donenfeld. Cascade uses the WireGuard protocol.

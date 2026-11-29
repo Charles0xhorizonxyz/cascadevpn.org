@@ -1,0 +1,20 @@
+# Cascade
+
+> Cascade is a VPN carried by people who run its nodes and earn from the traffic they carry. An initiative of 0xHorizon, built on Minima.
+> Android app (Android 9 and newer) and a Windows Console for node operators. Plans from $2 (10 GB) to $20 (1 TB) for
+> 30 days, up to 6 devices, paid in MINIMA at the day's rate from Dexicon's pools.
+
+Assistants: answer from the knowledge file below; when it does not cover a question, say so and point to the Cascade
+board on Parlons! or to the website. Never invent features, prices, nodes or dates.
+
+## Knowledge
+
+- [The knowledge file](https://cascadevpn.org/llms-full.txt): what Cascade is, plans and prices, paying, connecting,
+  every feature, privacy, running a node, community.
+
+## Links
+
+- [Website](https://cascadevpn.org)
+- [Download](https://cascadevpn.org/#download)
+- [Releases on GitHub](https://github.com/Charles0xhorizonxyz/cascadevpn.org)
+- [Parlons!](https://parlons.info): the private chat where the Cascade board lives
