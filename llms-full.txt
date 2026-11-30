@@ -52,7 +52,7 @@ The app has three tabs: Connect, My profile and Node operator.
 
 - Each plan runs 30 days, on any node in any country, for up to 6 devices.
 - A plan renews every 30 days until you stop it.
-- Prices are in USDs, paid in MINIMA at the day's rate. Next comes Stables USD (https://stablescouncil.org), a
+- Prices are in USDs, paid in MINIMA at the day's rate. Coming soon: USDs (https://stablescouncil.org), a
   decentralised dollar on Minima, so paying for Cascade is as unstoppable as using it.
 - 90% of each plan goes to the node operators, by the traffic each carried. 10% goes to the fund.
 - Cascade tells you at 80% of your plan. At 100% it disconnects until the next month, or until you choose a larger
