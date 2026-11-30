@@ -16,10 +16,10 @@ The app has three tabs: Connect, My profile and Node operator.
   see the exit node's address; the Wi-Fi or mobile network you are on sees only sealed traffic. Useful on public
   Wi-Fi, to keep your browsing to yourself, and to go out from another country.
 - Why decentralised: many independent node operators in many countries carry the network, so it grows with them and
-  keeps running when one stops. You join with a Minima wallet alone (the plan is a coin on chain that your phone
+  keeps running when one stops. You join with a Minima wallet alone (the plan is a coin on chain that your device
   proves with its own keys). 90% of what users pay goes to the node operators, on chain for anyone to check.
 - An initiative of 0xHorizon (https://0xhorizon.xyz), built on Minima (https://minima.global).
-- Your phone finds the node operators' nodes, checks each one's signature, and connects in one tap.
+- Your device finds the node operators' nodes, checks each one's signature, and connects in one tap.
 - Three layers, each doing one job:
   - Your traffic travels in an encrypted tunnel that uses the WireGuard protocol.
   - Finding nodes, getting access and staying in touch travel as signed messages over Maxima, Minima's peer to peer
@@ -52,7 +52,8 @@ The app has three tabs: Connect, My profile and Node operator.
 
 - Each plan runs 30 days, on any node in any country, for up to 6 devices.
 - A plan renews every 30 days until you stop it.
-- Prices are in USDs, paid in MINIMA at the day's rate.
+- Prices are in USDs, paid in MINIMA at the day's rate. Next comes Stables USD (https://stablescouncil.org), a
+  decentralised dollar on Minima, so paying for Cascade is as unstoppable as using it.
 - 90% of each plan goes to the node operators, by the traffic each carried. 10% goes to the fund.
 - Cascade tells you at 80% of your plan. At 100% it disconnects until the next month, or until you choose a larger
   plan.
@@ -118,8 +119,8 @@ The app has three tabs: Connect, My profile and Node operator.
   - Blocks malware: Quad9.
   - Blocks ads, trackers and malware: AdGuard DNS.
 - **Private mode, on by default:** two hops, the entry node and the exit node of two different node operators. The
-  entry node knows your phone and carries only sealed traffic; the exit node carries the traffic without knowing your
-  phone. You can choose the entry node in Settings.
+  entry node knows your device and carries only sealed traffic; the exit node carries the traffic without knowing your
+  device. You can choose the entry node in Settings.
   - Turning Private mode off asks first: "With one hop, the exit node sees both your address and the sites you visit.
     Turn Private mode off?"
   - When no two node operators can make a pair, Connect asks "Use one hop for this connection?". That yes lasts for
@@ -136,7 +137,7 @@ The app has three tabs: Connect, My profile and Node operator.
 - **Six devices, one plan:** on the phone with the plan, Link a device shows a QR code. It works once, for 10 minutes.
   The other device scans it and joins. Each device has a name you can change, and the plan phone shows what each one
   used this month.
-- **Your plan, proven to each node:** the plan is a coin on Minima's chain. Your phone proves its plan to each node
+- **Your plan, proven to each node:** the plan is a coin on Minima's chain. Your device proves its plan to each node
   operator and signs receipts for the traffic each node carried: that is how node operators are paid. A node that
   refuses says why, signed by its node operator.
 - **Swarms:** a swarm is one node operator's nodes. A star makes a swarm preferred, so its nodes come first.
@@ -149,7 +150,7 @@ The app has three tabs: Connect, My profile and Node operator.
 
 ## Privacy
 
-- Your phone makes its own keys, and its private keys stay on the phone. Each plan month is paid to a new plan key,
+- Your device makes its own keys, and its private keys stay on the device. Each plan month is paid to a new plan key,
   and node operators know the user by that key alone: no account, name, email or card. The plan coin and the payment
   that made it are on Minima's chain, like every Minima payment.
 - Node operators count bytes for payment only: where you go stays yours.
@@ -157,7 +158,8 @@ The app has three tabs: Connect, My profile and Node operator.
   encrypted.
 - In Private mode, no node operator sees both your address and the sites you visit: the exit node sees traffic from
   the entry node, and the entry node sees sealed traffic from your
-  phone.
+  device. Every hop is encrypted: sealed twice from your device to the entry node, sealed again from the entry
+  node to the exit node, and HTTPS from the exit node to the site.
 - The website makes no outside calls.
 
 ## Running a node (node operators)
@@ -198,7 +200,7 @@ The app has three tabs: Connect, My profile and Node operator.
 
 - November 2026 (done): the first plan paid in MINIMA on Minima's main network, the first connection through a node in
   Frankfurt, then a node in Boston.
-- Now: testing on a few devices, a first test among friends on a limited number of phones and PCs.
+- Now: testing with early pioneers: the first builds run on a limited number of phones and PCs, and anyone can join.
 - Next: open to the Minima community, with signed downloads on the website and the first node operators from the community.
 - Then: nodes on every continent; the council votes on the network's parameters.
 - Later: iPhone, Mac and Linux.
