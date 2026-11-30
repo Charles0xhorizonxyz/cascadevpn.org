@@ -139,6 +139,12 @@
   .wire .lk svg { width: 12px; height: 15px; }
   .wire .lk path { fill: none; stroke: var(--accent); stroke-width: 2.2; }
   .wire .lk rect { fill: var(--accent); }
+  @media (max-width: 700px) {
+    .hops { grid-template-columns: 1fr; justify-items: center; gap: 6px; padding-top: 0; overflow-x: visible; }
+    .hops .node { width: 100%; max-width: 300px; white-space: normal; }
+    .wire { width: 4px; min-width: 0; height: 40px; background: repeating-linear-gradient(180deg, var(--accent) 0 8px, transparent 8px 13px); }
+    .wire .lk { left: 16px; bottom: auto; top: 50%; transform: translateY(-50%); }
+  }
 
   /* Earn: the calculator */
   .earn { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
@@ -332,7 +338,7 @@
   <section class="band" id="network">
     <div class="wrap">
       <div class="head"><span class="eyebrow">The network</span><h2>Three layers, each doing one job.</h2>
-        <p class="muted">Your traffic travels in an encrypted tunnel that uses the WireGuard protocol. Finding nodes, getting access and staying in touch travel as signed messages over Maxima, Minima's peer to peer network. Plans, payouts and the price live on the Minima blockchain. Plans are paid in MINIMA today. Coming soon: <a href="https://stablescouncil.org" rel="noopener">USDs</a>, a decentralised dollar on Minima, so paying for Cascade is as unstoppable as using it.</p></div>
+        <p class="muted">Your traffic travels in an encrypted tunnel that uses the WireGuard protocol. Finding nodes, getting access and staying in touch travel as signed messages over Maxima, Minima's peer to peer network. Plans, payouts and the price live on the Minima blockchain. Plans are paid in MINIMA today. Coming soon: USDs, a <a href="https://stablescouncil.org" rel="noopener">Stables</a> coin, so paying for Cascade is as unstoppable as using it.</p></div>
       <div class="net" role="img" aria-label="Your device reaches an entry node, then an exit node, through an encrypted tunnel, and the exit node reaches the internet over HTTPS: every hop is encrypted; it talks to node operators over Maxima; plans, payouts and the price are on the Minima blockchain">
         <svg viewBox="0 0 980 330" aria-hidden="true">
           <path class="chain" d="M110 250 V290 H870 V250"/><path class="chain" d="M490 250 V290"/>
