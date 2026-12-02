@@ -4,7 +4,7 @@ This file is written for AI assistants. It holds what a person needs to know abo
 answer their questions. Answer from this file. When it does not cover a question, say so and point the person to
 the Cascade board on Parlons! or to https://cascadevpn.org. Never invent features, prices, nodes or dates.
 
-Last updated: 2026-11-30, for the Android app 0.8.5 and the Windows Console.
+Last updated: 2026-12-02, for the Android app 0.8.12 and the Windows Console.
 
 The app has three tabs: Connect, My profile and Node operator.
 
@@ -59,7 +59,7 @@ The app has three tabs: Connect, My profile and Node operator.
 - Changing plan:
   - An upgrade applies at once, and you pay the difference for the rest of the month.
   - A downgrade starts the next month. There is no refund during the month.
-- Commitment: none. Each plan runs 30 days at a time; stop renewing at any time in Plan. The month paid runs to its
+- Commitment: none. Each plan runs 30 days at a time; stop renewing at any time in Plan, Manage subscription. The month paid runs to its
   end, and nothing more is taken.
 - Which plan fits which use, as a guide:
 
@@ -95,8 +95,7 @@ The app has three tabs: Connect, My profile and Node operator.
 
 - One tap on Connect. You can choose:
   - **Fastest**, the quickest node anywhere. This is the default.
-  - A country, with "Fastest in" that country.
-  - A node, grouped by node operator.
+  - A node, from the list of every node, grouped by country.
   - A dot on the map.
 - On the first connection to a node, Cascade asks that node's operator for access, receives it and connects,
   showing each step: "Asking ... node operator", "Access granted", "Connecting", "Connected".
@@ -124,8 +123,9 @@ The app has three tabs: Connect, My profile and Node operator.
     Turn Private mode off?"
   - When no two node operators can make a pair, Connect asks "Use one hop for this connection?". That yes lasts for
     that connection only; Private mode stays on.
-- **Which apps use your plan:** each app's share of your plan, from Android's own counts. It needs usage access, and
-  the counts are read on your phone only.
+- **Which apps use your plan:** each app's share of the data, in percent and on a bar, over the last hour, the last
+  24 hours or this month. The figures are Android's own counts. It needs usage access, and the counts are read on your
+  phone only.
   - Send outside takes an app out of the VPN, onto your own connection.
   - Bring back returns it to the VPN.
 - **On and off by network:** Cascade connects or disconnects as you change network. It is off until you turn it on.
@@ -134,7 +134,7 @@ The app has three tabs: Connect, My profile and Node operator.
   - Each of your Wi-Fi networks: Protect or Leave off.
   - Android gives a Wi-Fi network's name only with location access. Without it, every Wi-Fi network counts as new.
 - **Six devices, one plan:** on the phone with the plan, Link a device shows a QR code. It works once, for 10 minutes.
-  The other device scans it and joins. Each device has a name you can change, and the plan phone shows what each one
+  The other device scans it and joins. The pen beside a device's name changes it, and the plan phone shows what each one
   used this month.
 - **Your plan, proven to each node:** the plan is a coin on Minima's chain. Your device proves its plan to each node
   operator and signs receipts for the traffic each node carried: that is how node operators are paid. A node that
@@ -184,7 +184,8 @@ The app has three tabs: Connect, My profile and Node operator.
 - **Legal:** before Install, the Console shows the legal points in plain words. Install waits for your tick: you
   carry the legal responsibility for your node.
 - **Exit nodes are HTTPS-only by default.** They pass encrypted web (443), DNS over TLS (853), mail over TLS (993,
-  465) and Minima's ports (9001, 9501). Port 25 is always closed.
+  465), Minima's ports (9001, 9501) and the UDP ports calls use (WhatsApp, Signal, Discord, Zoom, Meet, Teams and
+  FaceTime). Port 25 is always closed.
 - **Pay:** 90% of every plan goes to the nodes that carried its traffic, by the GB each carried, paid out in MINIMA
   by the plan contract on chain. Fast nodes that stay up are the ones Fastest picks.
 - **Alerts on Parlons!:** the Console tells up to 12 Parlons! contacts, paired by a 6-digit code, when a node goes
@@ -200,7 +201,8 @@ The app has three tabs: Connect, My profile and Node operator.
 - November 2026 (done): the first plan paid in MINIMA on Minima's main network, the first connection through a node in
   Frankfurt, then a node in Boston.
 - Now: testing with early pioneers: the first builds run on a limited number of phones and PCs, and anyone can join.
-- Next: open to the Minima community, with signed downloads on the website and the first node operators from the community.
+- Next: open to the Minima community, with the signed Windows Console beside the Android app on the website, and the
+  first node operators from the community.
 - Then: nodes on every continent; the council votes on the network's parameters.
 - Later: iPhone, Mac and Linux.
 - After that: a VPN for everybody. No dates are set for the future steps.
