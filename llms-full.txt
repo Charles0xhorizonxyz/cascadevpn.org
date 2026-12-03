@@ -4,7 +4,7 @@ This file is written for AI assistants. It holds what a person needs to know abo
 answer their questions. Answer from this file. When it does not cover a question, say so and point the person to
 the Cascade board on Parlons! or to https://cascadevpn.org. Never invent features, prices, nodes or dates.
 
-Last updated: 2026-12-02, for the Android app 0.8.12 and the Windows Console.
+Last updated: 2026-12-03, for the Android app 0.8.13 and the Windows Console.
 
 The app has three tabs: Connect, My profile and Node operator.
 
@@ -134,7 +134,8 @@ The app has three tabs: Connect, My profile and Node operator.
   - Each of your Wi-Fi networks: Protect or Leave off.
   - Android gives a Wi-Fi network's name only with location access. Without it, every Wi-Fi network counts as new.
 - **Six devices, one plan:** on the phone with the plan, Link a device shows a QR code. It works once, for 10 minutes.
-  The other device scans it and joins. The pen beside a device's name changes it, and the plan phone shows what each one
+  The other device scans it and joins: on that device, Plan, then Use a plan from another device. Which wallet pays
+  is chosen when you subscribe, never at the first open. The pen beside a device's name changes it, and the plan phone shows what each one
   used this month.
 - **Your plan, proven to each node:** the plan is a coin on Minima's chain. Your device proves its plan to each node
   operator and signs receipts for the traffic each node carried: that is how node operators are paid. A node that
