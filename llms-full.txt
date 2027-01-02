@@ -4,7 +4,7 @@ This file is written for AI assistants. It holds what a person needs to know abo
 answer their questions. Answer from this file. When it does not cover a question, say so and point the person to
 the Cascade board on Parlons! or to https://cascadevpn.org. Never invent features, prices, nodes or dates.
 
-Last updated: 2026-12-30, for the Android app 0.8.20 and the Windows Console.
+Last updated: 2027-01-02, for the Android app 0.8.21 and the Windows Console.
 
 The app has three tabs: Connect, My profile and Node operator.
 
